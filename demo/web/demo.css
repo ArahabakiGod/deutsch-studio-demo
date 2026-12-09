@@ -1,0 +1,30 @@
+/* Static demo: banner + hide controls that only make sense with the local server (power, restart, textbook, audio). */
+.studio-demo #powerBtn, .studio-demo #restartBtn, .studio-demo #mediaBtn, .studio-demo #bookBtn, .studio-demo #offBar { display: none !important; }
+
+.demo-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; align-items: center; gap: 12px;
+  padding: 7px 16px; font: 13px/1.35 "Segoe UI", system-ui, sans-serif; color: #3d2b00; background: #ffd75e;
+  border-top: 1px solid rgba(0, 0, 0, .12); }
+.demo-banner b { white-space: nowrap; }
+.demo-banner span { flex: 1; min-width: 0; color: #5a4300; }
+.demo-reset { flex: none; font: inherit; font-weight: 600; padding: 3px 10px; border-radius: 7px; cursor: pointer;
+  color: #3d2b00; background: rgba(255, 255, 255, .55); border: 1px solid rgba(0, 0, 0, .2); }
+.demo-reset:hover { background: #fff; }
+html.studio-demo body { padding-bottom: 40px; }
+html.studio-demo .umlauts { bottom: 50px; }
+html.studio-demo .toast { bottom: 52px; }
+
+@media (max-width: 700px) {
+  /* the app is built for a desktop browser: on a phone keep the header within the screen (tabs scroll sideways) */
+  .studio-demo .top { gap: 8px; padding: 8px 10px; }
+  .studio-demo .top .side-toggle, .studio-demo .save-state, .studio-demo .review-state { display: none; }
+  .studio-demo .tabs { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .studio-demo .tabs a { padding: 6px 10px; }
+  .studio-demo #wb table, .studio-demo #stats table { display: block; max-width: 100%; overflow-x: auto; }
+  .studio-demo #wb .seg { flex-wrap: wrap; }
+  .demo-banner { flex-wrap: wrap; gap: 4px 10px; padding: 6px 12px; }
+  .demo-banner span { flex-basis: 100%; order: 3; font-size: 12px; }
+  .demo-reset { margin-left: auto; }
+  html.studio-demo body { padding-bottom: 64px; }
+  html.studio-demo .umlauts { bottom: 72px; }
+  html.studio-demo .toast { bottom: 74px; }
+}

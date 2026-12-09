@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch Studio</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn side-toggle" id="sideBtn" title="Скрыть / показать меню (Ctrl+B)">☰</button>
+  <div class="brand" title="Deutsch Studio"><svg class="flag" viewBox="0 0 5 3" aria-label="Deutschland"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>Studio</div>
+  <nav class="tabs">
+    <a href="#ex" data-tab="ex">📝 Упражнения</a>
+    <a href="#vocab" data-tab="vocab">🃏 Слова</a>
+    <a href="#wb" data-tab="wb">📖 Wörterbuch</a>
+    <a href="#stats" data-tab="stats">📊 Статистика</a>
+  </nav>
+  <div id="saveState" class="save-state"></div>
+  <div id="reviewState" class="review-state" hidden></div>
+  <button class="btn ghost" id="mediaBtn" title="Аудио и видео к учебнику">🎧 Аудио</button>
+  <button class="btn ghost" id="bookBtn" title="Открыть учебник рядом с упражнениями">📘 Учебник</button>
+  <button class="btn ghost" id="restartBtn" title="Перезапустить сервер Studio (подхватить обновления)">⟳ Перезапустить</button>
+  <button class="btn ghost power" id="powerBtn" title="Выключить сервер Studio"><svg class="pwr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Выключить</button>
+</header>
+<div id="offBar" class="off-bar" hidden>💤 Studio выключен — ответы не сохраняются, задания из бота не забираются.
+  <button class="btn small okb" id="offStart" type="button">▶ Включить</button></div>
+
+<div id="player" class="player" hidden>
+  <div class="player-head" data-drag>
+    <span class="fw-grip" title="Перетащи окно">⠿</span>
+    <div id="plTitle" class="player-title"></div>
+    <button class="fw-btn" id="plSize" title="Во весь экран / обратно">⤢</button>
+    <button class="fw-btn fw-x" id="plClose" title="Закрыть">✕</button>
+  </div>
+  <div class="player-bar" data-drag>
+    <select id="plColl" title="Диск / подборка"></select>
+    <select id="plTrack" title="Трек"></select>
+    <button class="pl-btn" id="plPrev" title="Предыдущий трек">⏮</button>
+    <button class="pl-btn" id="plBack" title="Назад на 5 секунд (клавиша ←, когда плеер в фокусе)">⟲ 5 с</button>
+    <button class="pl-btn" id="plNext" title="Следующий трек">⏭</button>
+    <select id="plRate" title="Скорость">
+      <option value="0.6">0.6×</option><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option>
+    </select>
+  </div>
+  <div id="plBox"></div>
+  <div class="fw-resize" title="Потяни, чтобы изменить размер"></div>
+</div>
+
+<main>
+  <section id="view-ex" class="view">
+    <aside class="side">
+      <label class="side-label">Файл</label>
+      <div id="fileList" class="file-list"></div>
+      <label class="side-label" id="reviewLabel" hidden>📝 Разборы</label>
+      <div id="reviewList" class="file-list"></div>
+      <label class="side-label">Разделы</label>
+      <div id="chapterList" class="chapter-list"></div>
+    </aside>
+    <div class="resizer" id="sideResizer" title="Потяни — ширина меню; двойной клик — как было"></div>
+    <article id="doc" class="doc"></article>
+    <div class="resizer pdf-resizer" id="pdfResizer" title="Потяни — ширина учебника; двойной клик — как было"></div>
+    <aside id="pdfPane" class="pdf-pane" hidden>
+      <div class="pdf-bar">
+        <select id="pdfBook"></select>
+        <select id="pdfLesson" title="Перейти к уроку"></select>
+        <label>стр. <input type="number" id="pdfPage" min="1"></label>
+        <button class="fw-btn" id="pdfPrev" title="Предыдущая">◀</button>
+        <button class="fw-btn" id="pdfNext" title="Следующая">▶</button>
+        <a class="fw-btn" id="pdfNewWin" target="_blank" title="Открыть в отдельной вкладке">⧉</a>
+        <button class="fw-btn fw-x" id="pdfClose" title="Скрыть учебник (страница останется открытой)">✕</button>
+      </div>
+      <iframe id="pdfFrame" title="Учебник"></iframe>
+    </aside>
+  </section>
+
+  <section id="view-vocab" class="view">
+    <div id="vocab" class="vocab"></div>
+  </section>
+
+  <section id="view-wb" class="view">
+    <div id="wb" class="wb"></div>
+  </section>
+
+  <section id="view-stats" class="view">
+    <div id="stats" class="stats"></div>
+  </section>
+</main>
+
+<div id="umlauts" class="umlauts" title="Также можно печатать a: o: u: s: e: → ä ö ü ß é">
+  <button data-c="ä">ä</button><button data-c="ö">ö</button><button data-c="ü">ü</button><button data-c="ß">ß</button><button data-c="é" title="é — das Café (или e:)">é</button>
+  <button data-c="Ä">Ä</button><button data-c="Ö">Ö</button><button data-c="Ü">Ü</button>
+  <button class="uml-toggle" id="umlToggle" type="button">›</button>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<div id="ctxMenu" class="ctx-menu" hidden></div>
+<div id="dlg" class="dlg-back" hidden><div class="dlg" role="dialog" aria-modal="true">
+  <h3 id="dlgTitle"></h3><div id="dlgBody"></div>
+  <div class="dlg-btns"><button class="btn ghost" id="dlgNo" type="button">Отмена</button><button class="btn primary" id="dlgYes" type="button">OK</button></div>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>

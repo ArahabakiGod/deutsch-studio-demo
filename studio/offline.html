@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio выключен — Deutsch Studio</title>
+<link rel="icon" href="/icon.png">
+<!-- Shown by the service worker (sw.js) when the Studio server is not running.
+     Self-contained: styles and script inline; the only server call is /api/ping. -->
+<style>
+  :root { --bg: #f7f4ee; --panel: #fff; --ink: #222; --muted: #6b6b6b; --line: #e3ddd2; --ok: #2f7d4f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17181b; --panel: #202226; --ink: #e8e6e1; --muted: #9a9a9a; --line: #33363c; --ok: #5cc28a; }
+  }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  .top { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: var(--panel);
+    border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+  .flag { width: 24px; height: 15px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(127,127,127,.35); }
+  .btn { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 9px; cursor: pointer;
+    border: 1px solid var(--ok); background: var(--ok); color: #fff; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .top .btn { margin-left: auto; padding: 5px 14px; }
+  .card { max-width: 560px; margin: 12vh auto 0; padding: 32px 36px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 16px; text-align: center; }
+  .card h1 { margin: 0 0 8px; font-size: 26px; }
+  .card p { color: var(--muted); margin: 10px 0; }
+  .card .btn { font-size: 18px; padding: 12px 32px; margin: 14px 0 6px; }
+  #state { min-height: 1.6em; color: var(--ink); }
+  .hint { font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="flag" viewBox="0 0 5 3" aria-label="Deutschland"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>
+    Studio
+  </div>
+  <button class="btn" id="startTop" type="button">▶ Включить</button>
+</header>
+<div class="card">
+  <h1>💤 Studio выключен</h1>
+  <p>Ответы не сохраняются, задания и мини-тесты из бота не забираются, пока он выключен.</p>
+  <button class="btn" id="startBig" type="button">▶ Включить</button>
+  <p id="state"></p>
+  <p class="hint">Браузер спросит, можно ли открыть приложение для ссылки «deutsch-studio» — разреши
+    (поставь галочку «Всегда разрешать», чтобы больше не спрашивал).<br>
+    Ещё можно просто запустить ярлык <b>Deutsch Studio</b> на рабочем столе — эта вкладка оживёт сама.</p>
+</div>
+<script>
+"use strict";
+const state = document.getElementById("state");
+const btns = [document.getElementById("startTop"), document.getElementById("startBig")];
+let fast = 0;
+
+async function up() {
+  try {
+    const r = await fetch("/api/ping", { cache: "no-store" });
+    return (await r.json()).app === "deutsch-studio";
+  } catch { return false; }
+}
+
+async function loop() {
+  if (await up()) { state.textContent = "Запущен — открываю…"; location.reload(); return; }
+  if (fast > 0 && --fast === 0) {
+    state.textContent = "Не запустился. Разрешил браузеру открыть приложение? Можно нажать ещё раз или запустить ярлык на рабочем столе.";
+    btns.forEach((b) => (b.disabled = false));
+  }
+  setTimeout(loop, fast > 0 ? 700 : 2500);
+}
+
+function start() {
+  btns.forEach((b) => (b.disabled = true));
+  state.textContent = "Запускаю…";
+  fast = 30;   // ≈ 20 s of frequent polling
+  location.href = "deutsch-studio://start";
+}
+btns.forEach((b) => b.addEventListener("click", start));
+loop();
+</script>
+</body>
+</html>

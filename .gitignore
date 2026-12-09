@@ -1,0 +1,31 @@
+# Learner data and study files (lessons, reviews, knowledge base) stay local
+/data/
+/reviews/
+/kb/
+/print/
+/Tag*.md
+/01_Diagnose_*.md
+/CLAUDE.md
+
+# Secrets: bot URL + sync secret
+tgbot.config.json
+.env
+.env.*
+.claude/
+
+# Telegram bot and browser extension live in separate repositories
+tgbot/
+extension/
+
+# Caches and logs
+studio/.tts_cache/
+studio/.server.log
+__pycache__/
+*.pyc
+.wrangler/
+
+# Demo build output
+demo/dist/
+
+# Local textbook/media config (see studio/server.py: _load_books)
+studio/books.json

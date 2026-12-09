@@ -1,0 +1,23 @@
+{
+  "about": "Демо-пул предложений для тренажёра (перевод RU → DE). Предложения придуманы для демонстрации.",
+  "scope": "Präsens (sein, haben, регулярные глаголы, sprechen/fahren/nehmen/essen с меной гласной); W-Fragen; Akkusativ: einen/eine/ein, keinen; möchten + Akk.",
+  "items": [
+    {"id": "m001", "kind": "words", "ru": "Меня зовут Лена, я из Граца.", "de": ["Ich heiße Lena, ich komme aus Graz.", "Ich heiße Lena und komme aus Graz.", "Mein Name ist Lena, ich komme aus Graz."], "words": ["verb:heißen", "verb:kommen"], "focus": "heißen, kommen aus", "by": "claude"},
+    {"id": "m002", "kind": "words", "ru": "Где ты живёшь? — Я живу в Вене.", "de": ["Wo wohnst du? – Ich wohne in Wien."], "words": ["verb:wohnen"], "focus": "wohnen in, W-Frage", "by": "claude"},
+    {"id": "m003", "kind": "words", "ru": "Ты говоришь по-английски?", "de": ["Sprichst du Englisch?"], "words": ["verb:sprechen"], "focus": "du sprichst", "by": "claude"},
+    {"id": "m004", "kind": "words", "ru": "Мы учим немецкий на курсе.", "de": ["Wir lernen Deutsch im Kurs.", "Wir lernen im Kurs Deutsch."], "words": ["verb:lernen", "noun:kurs"], "focus": "im Kurs", "by": "claude"},
+    {"id": "m005", "kind": "akk", "ru": "У меня есть брат и сестра.", "de": ["Ich habe einen Bruder und eine Schwester."], "words": ["verb:haben", "noun:bruder", "noun:schwester"], "focus": "einen Bruder (Akk m)", "by": "claude"},
+    {"id": "m006", "kind": "akk", "ru": "У тебя есть ребёнок?", "de": ["Hast du ein Kind?"], "words": ["verb:haben", "noun:kind"], "focus": "ein Kind (Akk n)", "by": "claude"},
+    {"id": "m007", "kind": "words", "ru": "Моя мать — врач, а отец — повар.", "de": ["Meine Mutter ist Ärztin und mein Vater ist Koch.", "Meine Mutter ist Ärztin, mein Vater ist Koch."], "words": ["noun:mutter", "noun:vater", "noun:koch"], "focus": "профессия без артикля", "by": "claude"},
+    {"id": "m008", "kind": "words", "ru": "Он работает в офисе в Линце.", "de": ["Er arbeitet im Büro in Linz.", "Er arbeitet in Linz im Büro."], "words": ["verb:arbeiten", "noun:büro"], "focus": "er arbeitet, im Büro", "by": "claude"},
+    {"id": "m009", "kind": "akk", "ru": "Я покупаю хлеб и сыр.", "de": ["Ich kaufe ein Brot und Käse.", "Ich kaufe Brot und Käse."], "words": ["verb:kaufen", "noun:brot", "noun:käse"], "focus": "Akk n / без артикля", "by": "claude"},
+    {"id": "m010", "kind": "akk", "ru": "Мне нужен пакет.", "de": ["Ich brauche eine Tüte."], "words": ["verb:brauchen", "noun:tüte"], "focus": "brauchen + Akk", "by": "claude"},
+    {"id": "m011", "kind": "akk", "ru": "Я бы хотел яблоко, пожалуйста.", "de": ["Ich möchte einen Apfel, bitte.", "Ich hätte gern einen Apfel."], "words": ["verb:möchten", "noun:apfel"], "focus": "einen Apfel (Akk m)", "by": "claude"},
+    {"id": "m012", "kind": "akk", "ru": "Ты берёшь сыр?", "de": ["Nimmst du den Käse?", "Nimmst du Käse?"], "words": ["verb:nehmen", "noun:käse"], "focus": "du nimmst + Akk", "by": "claude"},
+    {"id": "m013", "kind": "words", "ru": "Сколько стоят помидоры?", "de": ["Was kosten die Tomaten?", "Wie viel kosten die Tomaten?"], "words": ["verb:kosten", "noun:tomate"], "focus": "kosten во мн. ч.", "by": "claude"},
+    {"id": "m014", "kind": "words", "ru": "Ты охотно ешь яйца?", "de": ["Isst du gern Eier?"], "words": ["verb:essen", "noun:ei"], "focus": "du isst, Plural Eier", "by": "claude"},
+    {"id": "v001", "kind": "verb", "verb": "verb:kaufen", "ru": "Йонас покупает на рынке яблоко.", "de": ["Jonas kauft auf dem Markt einen Apfel.", "Jonas kauft einen Apfel auf dem Markt."], "words": ["verb:kaufen", "noun:apfel"], "focus": "einen Apfel", "by": "auto"},
+    {"id": "v002", "kind": "verb", "verb": "verb:brauchen", "ru": "Тебе нужен адрес?", "de": ["Brauchst du die Adresse?", "Brauchst du eine Adresse?"], "words": ["verb:brauchen", "noun:adresse"], "focus": "brauchen + Akk", "by": "auto"}
+  ],
+  "verb_akk": {"verb:kaufen": true, "verb:brauchen": true, "verb:nehmen": true, "verb:haben": true, "verb:wohnen": false, "verb:kommen": false}
+}

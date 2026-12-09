@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch Studio</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/icon.png">
+<style>
+  /* «Claude finished» notice window (opened by app.js → popupNotice). A small Chrome window above the tabs. */
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--panel); }
+  .pn-bar { display: flex; align-items: center; gap: 8px; padding: 9px 14px; font-size: 13px; font-weight: 700;
+    color: var(--muted); border-bottom: 1px solid var(--line); background: var(--bg); }
+  .pn-bar .flag { width: 20px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(127,127,127,.35); }
+  .pn-bar time { margin-left: auto; font-weight: 600; }
+  .pn { flex: 1; display: flex; gap: 14px; padding: 14px 16px 6px; border-left: 4px solid var(--ok); min-height: 0; }
+  .pn.bad { border-left-color: var(--bad); }
+  .pn-ic { font-size: 30px; line-height: 1; animation: pop .5s cubic-bezier(.3,1.6,.5,1) both; }
+  .pn-title { font-size: 18px; font-weight: 700; }
+  .pn-text { color: var(--ink); margin-top: 2px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .pn-score { margin-top: 4px; font-size: 14px; color: var(--muted); }
+  .pn-score b { color: var(--ok); }
+  .pn-btns { display: flex; gap: 8px; justify-content: flex-end; padding: 8px 14px 14px; }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="pn-bar"><svg class="flag" viewBox="0 0 5 3"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>
+  Deutsch Studio<time id="when"></time></div>
+<div class="pn" id="card">
+  <div class="pn-ic" id="ic">📝</div>
+  <div>
+    <div class="pn-title" id="title"></div>
+    <div class="pn-text" id="text"></div>
+    <div class="pn-score" id="score" hidden></div>
+  </div>
+</div>
+<div class="pn-btns">
+  <button class="btn ghost small" id="close" type="button">Закрыть</button>
+  <button class="btn primary small" id="open" type="button">Открыть разбор</button>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const $ = (s) => document.querySelector(s);
+  const ok = q.get("ok") !== "0", review = q.get("review") || "";
+  const title = q.get("title") || "Claude закончил";
+  const m = title.match(/^(\p{Extended_Pictographic}️?)\s*(.*)$/u);     // title emoji, large, on the left
+  $("#ic").textContent = m ? m[1] : ok ? "📝" : "⚠";
+  $("#title").textContent = m ? m[2] : title;
+  $("#text").textContent = q.get("text") || "";
+  $("#card").classList.toggle("bad", !ok);
+  $("#when").textContent = new Date().toTimeString().slice(0, 5);
+  document.title = "🔔 " + (m ? m[2] : title) + " — Deutsch Studio";
+  if (!review) $("#open").textContent = "Открыть Studio";
+
+  // score from the line «**Итог:** ≈ 85 % — …»
+  if (review) fetch("/api/review/file?id=" + encodeURIComponent(review)).then((r) => r.json()).then((r) => {
+    const s = (r.text || "").match(/\*\*Итог:\*\*\s*([^\n]+)/);
+    if (!s) return;
+    const [pct, ...rest] = s[1].split(/\s+—\s+/);
+    $("#score").innerHTML = "";
+    const b = document.createElement("b"); b.textContent = pct.trim();
+    $("#score").append("Итог: ", b, rest.length ? " — " + rest.join(" — ") : "");
+    $("#score").hidden = false;
+  }).catch(() => {});
+
+  $("#close").onclick = () => window.close();
+  $("#open").onclick = () => {
+    const main = window.opener && !window.opener.closed ? window.opener : null;
+    if (main) {
+      main.postMessage({ type: "studio-open-review", review }, location.origin);
+      try { main.focus(); } catch (e) { /* Chrome may refuse; the tab will open the review anyway */ }
+    } else {
+      window.open("/#ex", "_blank");
+    }
+    window.close();
+  };
+  addEventListener("keydown", (e) => { if (e.key === "Escape") window.close(); if (e.key === "Enter") $("#open").click(); });
+  window.focus();
+</script>
+</body>
+</html>
