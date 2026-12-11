@@ -1,5 +1,7 @@
 # Deutsch Studio — portfolio demo
 
+I developed **Deutsch Studio** and used an AI assistant to prepare this demo with fictional lessons and a simulated API.
+
 Deutsch Studio is a personal German-learning studio (A1, preparation for the ÖSD Zertifikat A1): a local web app
 where daily lessons are Markdown files with fields to fill in, a spaced-repetition word trainer, a personal
 dictionary and statistics. Claude Code (CLI) works as the tutor in the background: it checks each part of the day,
